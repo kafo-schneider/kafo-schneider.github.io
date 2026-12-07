@@ -71,6 +71,16 @@ button{font:600 17px "Tajawal",sans-serif;border:0;border-radius:14px;padding:14
 .go .e,.ghost .e{text-align:center}
 header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
 .brand .bre{font-size:.55em;letter-spacing:.14em}
+.coins{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cs{display:flex}
+.coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#f1d78c 35%,#c9a24a 70%,#8a6a22);box-shadow:inset 0 0 0 2px #b08a35,0 2px 4px rgba(0,0,0,.5);display:grid;place-items:center;font:800 11px "Tajawal",sans-serif;color:#5a4410;margin-inline-start:-8px}
+.coin:first-child{margin-inline-start:0}
+.cx{font:800 18px "Tajawal",sans-serif;color:#f1d78c}
+.camt{font:800 22px "Tajawal",sans-serif;color:#f1d78c;white-space:nowrap}
+.coins .cen{display:inline;width:auto;font-size:12px;color:#b9ad93}
+.next bdi{unicode-bidi:isolate}
+.next .ne{direction:ltr;color:#8e846f;margin-inline-start:6px}
+.nocoin{font-size:13px;color:#8e846f}
 </style>
 </head><body>
 <div class="wrap" dir="rtl">
@@ -101,7 +111,7 @@ header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
     <div class="card">
       <div class="ctop"><div><div class="brand">كفو <span class="bre">KAFO</span></div><div class="sub" id="hi"></div></div><img class="lgc" alt=""></div>
       <div class="pts"><b id="p"></b><span>نقطة <i class="e-in">points</i></span></div>
-      <div class="val">= <strong id="bd"></strong> خصم على زيارتك الجاية<i class="e" id="bde"></i></div>
+      <div class="coins" id="coins"></div>
       <div class="track" id="tr" aria-hidden="true"></div>
       <div class="next" id="nx"></div>
       <div class="cfoot"><span>رقم العضوية · Member ID <b id="mid"></b></span><span>عضو من · Since <b id="since"></b></span></div>
@@ -144,10 +154,14 @@ function show(c){
   const r=c.r;
   const nm=String(c.n||'').trim();const okn=nm.length>0;$('hi').innerHTML='';$('hi').append('حياك الله'+(okn?' '+nm:''));const he=document.createElement('i');he.className='e';he.textContent='Welcome'+(okn?' '+nm:'');$('hi').append(he);
   $('p').textContent=ar(r);
-  const bdv=(Math.max(r,0)/100).toFixed(3);$('bd').textContent=bdv+' د.ب';$('bde').textContent='= BD '+bdv+' off your next visit';
-  const into=((r%100)+100)%100;const seg=(r>0&&into===0)?10:Math.floor(into/10);
+  const bdv=(Math.max(r,0)/100).toFixed(3);const full=Math.max(Math.floor(r/100),0);let ch='';
+  if(full===0)ch='<span class="nocoin">ما كمّلت دينار للحين</span>';
+  else if(full<=5)ch='<span class="cs">'+'<span class="coin">BD</span>'.repeat(full)+'</span>';
+  else ch='<span class="cs"><span class="coin">BD</span></span><span class="cx">×'+full+'</span>';
+  $('coins').innerHTML=ch+'<span class="camt">= '+bdv+' د.ب</span><i class="e cen">BD '+bdv+'</i>';
+  const into=((r%100)+100)%100;const seg=Math.floor(into/10);
   $('tr').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<seg?'on':'')+'"></i>').join('');
-  $('nx').innerHTML='';$('nx').append('باقي لك '+(100-into)+' نقطة على الدينار الجاي');const ne=document.createElement('i');ne.className='e';ne.textContent=(100-into)+' points to your next BD 1';$('nx').append(ne);
+  $('nx').innerHTML='<bdi>'+(100-into)+' للدينار الجاي</bdi> · <bdi class="ne">'+(100-into)+' to next BD 1</bdi>';
   $('g').textContent=ar(c.g);$('u').textContent=ar(c.u);$('rem').textContent=ar(r);$('v').textContent=c.v;
   $('mid').textContent=c.id||'-';$('since').textContent=c.s||'-';
   $('upd').innerHTML='';if(c.last){$('upd').append('آخر تحديث: '+when(c.last));const ue=document.createElement('i');ue.className='e';ue.style.textAlign='center';ue.textContent='Last updated: '+whenEn(c.last);$('upd').append(ue);}
