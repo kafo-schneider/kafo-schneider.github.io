@@ -126,10 +126,10 @@ const API='https://script.google.com/macros/s/AKfycbysaY0VvaBebv-NHrFCWPc4xctzhy
 const $=id=>document.getElementById(id);
 const lg=$('lg').src;document.querySelectorAll('img.lgc').forEach(i=>i.src=lg);
 const ar=n=>Number(n).toLocaleString('en-US');
-function when(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const t=new Date();const same=d.toDateString()===t.toDateString();const hm=d.toLocaleTimeString('ar-BH',{hour:'numeric',minute:'2-digit'});return (same?'اليوم ':d.toLocaleDateString('ar-BH',{day:'numeric',month:'long'})+' ')+'الساعة '+hm}
+function when(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const t=new Date();const same=d.toDateString()===t.toDateString();const hm=d.toLocaleTimeString('ar-BH-u-nu-latn',{hour:'numeric',minute:'2-digit'});return (same?'اليوم ':d.toLocaleDateString('ar-BH-u-nu-latn',{day:'numeric',month:'long'})+' ')+'الساعة '+hm}
 function show(c){
   const r=c.r;
-  $('hi').textContent='هلا '+(c.n||'');
+  const nm=String(c.n||'').trim();$('hi').textContent='حياكم الله'+(/^[\p{L}][\p{L} .'-]{1,}$/u.test(nm)&&nm.length>=2?' '+nm:'');
   $('p').textContent=ar(r);
   $('bd').textContent=(Math.max(r,0)/100).toFixed(3)+' د.ب';
   const into=((r%100)+100)%100;const seg=Math.floor(into/10);
