@@ -81,6 +81,30 @@ header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
 .next bdi{unicode-bidi:isolate}
 .next .ne{direction:ltr;color:#8e846f;margin-inline-start:6px}
 .nocoin{font-size:13px;color:#8e846f}
+.bank{position:relative;aspect-ratio:1.586/1;width:100%;background:radial-gradient(120% 90% at 15% 0%,#2a2416 0%,#0d0c0a 55%);border-radius:18px;border:1px solid #3a3122;color:#f3ecdc;padding:16px 18px 14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.bank::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,#c9a24a 50%,transparent);border-radius:12px;pointer-events:none}
+.btop{display:flex;justify-content:space-between;align-items:center}
+.btop img{width:40px;height:40px;border-radius:50%}
+.bmid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bpts{display:flex;align-items:baseline;gap:6px}
+.bpts b{font:800 clamp(34px,11vw,44px)/1 "Tajawal",sans-serif;color:#f1d78c}
+.bpts span{font-size:13px;color:#d8cdb4}
+.bcoin{display:flex;align-items:center;gap:6px}
+.bcoin .coin{width:24px;height:24px;font-size:9px;margin-inline-start:-3px}
+.bcoin .coin:first-child{margin-inline-start:0}
+.bcoin .amt{font:800 15px "Tajawal",sans-serif;color:#f1d78c;white-space:nowrap}
+.bank .track{margin-top:2px;gap:4px}
+.bank .track i{height:5px}
+.bfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.bname{font:700 15px "Tajawal",sans-serif;letter-spacing:.04em}
+.bname small{display:block;direction:ltr;text-align:right;font-size:10px;color:#b9ad93;font-weight:500;letter-spacing:0}
+.bid{text-align:left;direction:ltr;font:700 15px "Tajawal",sans-serif;letter-spacing:.18em}
+.bid small{display:block;font-size:10px;color:#b9ad93;font-weight:500;letter-spacing:.04em}
+.greet{margin:0 4px 10px;font:800 20px "Tajawal",sans-serif}
+.greet .e{font-size:13px}
+.below{margin:10px 4px 0;font-size:14px;color:var(--mute)}
+.below bdi{unicode-bidi:isolate}
 </style>
 </head><body>
 <div class="wrap" dir="rtl">
@@ -90,11 +114,13 @@ header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
   </header>
 
   <section id="login">
-    <div class="card">
-      <div class="ctop"><div><div class="brand">كفو <span class="bre">KAFO</span></div><div class="sub">كل دينار تصرفه = 10 نقاط<i class="e">Every BD 1 = 10 points</i></div></div><img class="lgc" alt=""></div>
-      <div class="pts"><b>؟</b><span>نقطة <i class="e-in">points</i></span></div>
-      <div class="val">اكتب رقمك وشوف رصيدك<i class="e">Enter your number to see your balance</i></div>
-      <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="bank">
+      <div class="btop"><div class="brand">كفو <span class="bre">KAFO</span></div><img class="lgc" alt=""></div>
+      <div class="bmid">
+        <div class="brow"><div class="bpts"><b>؟</b><span>نقطة · points</span></div></div>
+        <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="bfoot"><div class="bname">اكتب رقمك وشوف رصيدك<small>Enter your number to see your balance</small></div><div class="bid"><small>BD 1 = 10 points</small></div></div>
     </div>
     <div class="panel">
       <form id="f" novalidate>
@@ -108,14 +134,16 @@ header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
   </section>
 
   <section id="me" hidden>
-    <div class="card">
-      <div class="ctop"><div><div class="brand">كفو <span class="bre">KAFO</span></div><div class="sub" id="hi"></div></div><img class="lgc" alt=""></div>
-      <div class="pts"><b id="p"></b><span>نقطة <i class="e-in">points</i></span></div>
-      <div class="coins" id="coins"></div>
-      <div class="track" id="tr" aria-hidden="true"></div>
-      <div class="next" id="nx"></div>
-      <div class="cfoot"><span>رقم العضوية · Member ID <b id="mid"></b></span><span>عضو من · Since <b id="since"></b></span></div>
+    <p class="greet" id="hi"></p>
+    <div class="bank">
+      <div class="btop"><div class="brand">كفو <span class="bre">KAFO</span></div><img class="lgc" alt=""></div>
+      <div class="bmid">
+        <div class="brow"><div class="bpts"><b id="p"></b><span>نقطة · points</span></div><div class="bcoin" id="coins"></div></div>
+        <div class="track" id="tr" aria-hidden="true"></div>
+      </div>
+      <div class="bfoot"><div class="bname" id="bn"></div><div class="bid"><small id="since"></small><span id="mid"></span></div></div>
     </div>
+    <p class="below" id="nx"></p>
     <div class="stats">
       <div class="stat"><small>كسبت · Earned</small><b id="g"></b></div>
       <div class="stat"><small>استخدمت · Used</small><b id="u"></b></div>
@@ -125,8 +153,8 @@ header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
     <div class="panel">
       <h2>كيف تشتغل كفو<i class="e">How KAFO works</i></h2>
       <ul class="rules">
-        <li><span>كل 1 د.ب تصرفه<i class="e">Every BD 1 you spend</i></span><b>10 نقاط<i class="e">10 points</i></b></li>
-        <li><span>كل 100 نقطة<i class="e">Every 100 points</i></span><b>1.000 د.ب خصم<i class="e">BD 1.000 off</i></b></li>
+        <li><span>كل BD 1 تصرفه<i class="e">Every BD 1 you spend</i></span><b>10 نقاط<i class="e">10 points</i></b></li>
+        <li><span>كل 100 نقطة<i class="e">Every 100 points</i></span><b>BD 1.000 خصم<i class="e">BD 1.000 off</i></b></li>
         <li><span>تستخدمها في<i class="e">Use them at</i></span><b>سترة والوديان<i class="e">Sitra &amp; Wadiyan</i></b></li>
       </ul>
     </div>
@@ -152,21 +180,22 @@ function whenEn(iso){const d=new Date(iso);if(isNaN(d))return '';return d.toLoca
 const BTN='اعرض نقاطي<i class="e">Show my points</i>';
 function show(c){
   const r=c.r;
-  const nm=String(c.n||'').trim();const okn=nm.length>0;$('hi').innerHTML='';$('hi').append('حياك الله'+(okn?' '+nm:''));const he=document.createElement('i');he.className='e';he.textContent='Welcome'+(okn?' '+nm:'');$('hi').append(he);
+  const nm=String(c.n||'').trim();$('hi').innerHTML='';$('hi').append('حياك الله'+(nm?' '+nm:''));const he=document.createElement('i');he.className='e';he.textContent='Welcome'+(nm?' '+nm:'');$('hi').append(he);
+  $('bn').textContent=nm.toUpperCase();
   $('p').textContent=ar(r);
   const bdv=(Math.max(r,0)/100).toFixed(3);const full=Math.max(Math.floor(r/100),0);let ch='';
-  if(full===0)ch='<span class="nocoin">ما كمّلت دينار للحين</span>';
-  else if(full<=5)ch='<span class="cs">'+'<span class="coin">BD</span>'.repeat(full)+'</span>';
-  else ch='<span class="cs"><span class="coin">BD</span></span><span class="cx">×'+full+'</span>';
-  $('coins').innerHTML=ch+'<span class="camt">= '+bdv+' د.ب</span><i class="e cen">BD '+bdv+'</i>';
+  if(full>0&&full<=5)ch='<span class="cs">'+'<span class="coin">BD</span>'.repeat(full)+'</span>';
+  else if(full>5)ch='<span class="cs"><span class="coin">BD</span></span><span class="cx">×'+full+'</span>';
+  $('coins').innerHTML=ch+'<span class="amt">= BD '+bdv+'</span>';
   const into=((r%100)+100)%100;const seg=Math.floor(into/10);
   $('tr').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<seg?'on':'')+'"></i>').join('');
-  $('nx').innerHTML='<bdi>'+(100-into)+' للدينار الجاي</bdi> · <bdi class="ne">'+(100-into)+' to next BD 1</bdi>';
+  $('nx').innerHTML='<bdi>باقي '+(100-into)+' نقطة</bdi> · <bdi style="direction:ltr">'+(100-into)+' points to next BD 1</bdi>';
   $('g').textContent=ar(c.g);$('u').textContent=ar(c.u);$('rem').textContent=ar(r);$('v').textContent=c.v;
-  $('mid').textContent=c.id||'-';$('since').textContent=c.s||'-';
+  $('mid').textContent=c.id||'';$('since').textContent=c.s||'';
   $('upd').innerHTML='';if(c.last){$('upd').append('آخر تحديث: '+when(c.last));const ue=document.createElement('i');ue.className='e';ue.style.textAlign='center';ue.textContent='Last updated: '+whenEn(c.last);$('upd').append(ue);}
   $('login').hidden=true;$('me').hidden=false;window.scrollTo(0,0);
 }
+
 const btn=document.querySelector('#f button');
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
