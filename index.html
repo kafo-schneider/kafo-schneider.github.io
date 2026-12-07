@@ -69,17 +69,19 @@ button{font:600 17px "Tajawal",sans-serif;border:0;border-radius:14px;padding:14
 .rules b{text-align:left}
 .rules b .e{text-align:left}
 .go .e,.ghost .e{text-align:center}
+header h1 .h1e{font-size:.62em;letter-spacing:.12em;color:var(--mute)}
+.brand .bre{font-size:.55em;letter-spacing:.14em}
 </style>
 </head><body>
 <div class="wrap" dir="rtl">
   <header>
     <img src="logo.webp" id="lg" alt="شعار حلاق شنايدر">
-    <div><h1>كفو</h1><p>برنامج الولاء · حلاق شنايدر<i class="e">Schneider Loyalty Program</i></p></div>
+    <div><h1>كفو <span class="h1e">KAFO</span></h1><p>برنامج الولاء · حلاق شنايدر<i class="e">Schneider Loyalty Program</i></p></div>
   </header>
 
   <section id="login">
     <div class="card">
-      <div class="ctop"><div><div class="brand">كفو</div><div class="sub">كل دينار تصرفه = 10 نقاط<i class="e">Every BD 1 = 10 points</i></div></div><img class="lgc" alt=""></div>
+      <div class="ctop"><div><div class="brand">كفو <span class="bre">KAFO</span></div><div class="sub">كل دينار تصرفه = 10 نقاط<i class="e">Every BD 1 = 10 points</i></div></div><img class="lgc" alt=""></div>
       <div class="pts"><b>؟</b><span>نقطة <i class="e-in">points</i></span></div>
       <div class="val">اكتب رقمك وشوف رصيدك<i class="e">Enter your number to see your balance</i></div>
       <div class="track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -97,9 +99,9 @@ button{font:600 17px "Tajawal",sans-serif;border:0;border-radius:14px;padding:14
 
   <section id="me" hidden>
     <div class="card">
-      <div class="ctop"><div><div class="brand">كفو</div><div class="sub" id="hi"></div></div><img class="lgc" alt=""></div>
+      <div class="ctop"><div><div class="brand">كفو <span class="bre">KAFO</span></div><div class="sub" id="hi"></div></div><img class="lgc" alt=""></div>
       <div class="pts"><b id="p"></b><span>نقطة <i class="e-in">points</i></span></div>
-      <div class="val">تسوى <strong id="bd"></strong> خصم على زيارتك الجاية<i class="e" id="bde"></i></div>
+      <div class="val">= <strong id="bd"></strong> خصم على زيارتك الجاية<i class="e" id="bde"></i></div>
       <div class="track" id="tr" aria-hidden="true"></div>
       <div class="next" id="nx"></div>
       <div class="cfoot"><span>رقم العضوية · Member ID <b id="mid"></b></span><span>عضو من · Since <b id="since"></b></span></div>
@@ -126,7 +128,7 @@ button{font:600 17px "Tajawal",sans-serif;border:0;border-radius:14px;padding:14
     <button class="ghost" id="out" type="button">رقم ثاني<i class="e">Another number</i></button>
   </section>
 
-  <p class="note">النقاط من نظام صالوني في حلاق شنايدر<i class="e" style="text-align:center">Points come from Schneider’s Saloni system</i></p>
+  <p class="note">النقاط من حلاق شنايدر<i class="e" style="text-align:center">Points by Schneider Barber</i></p>
 </div>
 
 <script>
@@ -135,20 +137,20 @@ const API='https://script.google.com/macros/s/AKfycbysaY0VvaBebv-NHrFCWPc4xctzhy
 const $=id=>document.getElementById(id);
 const lg=$('lg').src;document.querySelectorAll('img.lgc').forEach(i=>i.src=lg);
 const ar=n=>Number(n).toLocaleString('en-US');
-function when(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const t=new Date();const same=d.toDateString()===t.toDateString();const hm=d.toLocaleTimeString('ar-BH-u-nu-latn',{hour:'numeric',minute:'2-digit'});return (same?'اليوم ':d.toLocaleDateString('ar-BH-u-nu-latn',{day:'numeric',month:'long'})+' ')+'الساعة '+hm}
-function whenEn(iso){const d=new Date(iso);if(isNaN(d))return '';const t=new Date();const same=d.toDateString()===t.toDateString();return (same?'today ':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' ')+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function when(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleDateString('ar-BH-u-nu-latn',{day:'numeric',month:'long'})+' الساعة '+d.toLocaleTimeString('ar-BH-u-nu-latn',{hour:'numeric',minute:'2-digit'})}
+function whenEn(iso){const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 const BTN='اعرض نقاطي<i class="e">Show my points</i>';
 function show(c){
   const r=c.r;
-  const nm=String(c.n||'').trim();const okn=/^[\p{L}][\p{L} .'-]{1,}$/u.test(nm)&&nm.length>=2;$('hi').innerHTML='';$('hi').append('حياك الله'+(okn?' '+nm:''));const he=document.createElement('i');he.className='e';he.textContent='Welcome'+(okn?' '+nm:'');$('hi').append(he);
+  const nm=String(c.n||'').trim();const okn=nm.length>0;$('hi').innerHTML='';$('hi').append('حياك الله'+(okn?' '+nm:''));const he=document.createElement('i');he.className='e';he.textContent='Welcome'+(okn?' '+nm:'');$('hi').append(he);
   $('p').textContent=ar(r);
-  const bdv=(Math.max(r,0)/100).toFixed(3);$('bd').textContent=bdv+' د.ب';$('bde').textContent='Worth BD '+bdv+' off your next visit';
-  const into=((r%100)+100)%100;const seg=Math.floor(into/10);
+  const bdv=(Math.max(r,0)/100).toFixed(3);$('bd').textContent=bdv+' د.ب';$('bde').textContent='= BD '+bdv+' off your next visit';
+  const into=((r%100)+100)%100;const seg=(r>0&&into===0)?10:Math.floor(into/10);
   $('tr').innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i<seg?'on':'')+'"></i>').join('');
   $('nx').innerHTML='';$('nx').append('باقي لك '+(100-into)+' نقطة على الدينار الجاي');const ne=document.createElement('i');ne.className='e';ne.textContent=(100-into)+' points to your next BD 1';$('nx').append(ne);
   $('g').textContent=ar(c.g);$('u').textContent=ar(c.u);$('rem').textContent=ar(r);$('v').textContent=c.v;
   $('mid').textContent=c.id||'-';$('since').textContent=c.s||'-';
-  $('upd').textContent=c.last?'آخر تحديث من صالوني: '+when(c.last)+' · Last updated '+whenEn(c.last):'';
+  $('upd').innerHTML='';if(c.last){$('upd').append('آخر تحديث: '+when(c.last));const ue=document.createElement('i');ue.className='e';ue.style.textAlign='center';ue.textContent='Last updated: '+whenEn(c.last);$('upd').append(ue);}
   $('login').hidden=true;$('me').hidden=false;window.scrollTo(0,0);
 }
 const btn=document.querySelector('#f button');
